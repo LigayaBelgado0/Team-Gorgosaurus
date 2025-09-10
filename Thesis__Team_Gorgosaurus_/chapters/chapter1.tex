@@ -1,0 +1,92 @@
+\chapter{Introduction}
+This section provides general information on the project, the context, background information, and the rationale of the study. It also outlines the problem or topic of interest and highlights the significance and presents the overall aim of the study.
+
+\begin{refsection}
+
+\section{Background of the Problem}
+
+The proliferation of obscene language in user-generated video content on Philippine social media platforms has become a pressing concern requiring immediate and innovative solutions. Platforms like Facebook, YouTube, TikTok, and Twitter have democratized media production, empowering Filipinos to create and share content widely. However, this freedom has also facilitated the widespread dissemination of profane, offensive, and inappropriate language, particularly in videos reaching millions daily\cite{inbook}. This issue is especially concerning given that a significant portion of the Philippine population accessing social media comprises minors and young adults that are vulnerable to negative influences and inappropriate content exposure. Recent data indicate that approximately 35.9\% of Filipino social media users are under 18 years old, emphasizing the urgent need for effective content moderation mechanisms to protect this demographic while preserving the democratic nature of social platforms\cite{a}.
+
+Existing approaches to filtering obscene content in Filipino media have included simple keyword filtering, rule-based systems using grammatical patterns and word proximity rules, and manual moderation by human reviewers \cite{mach}. These methods have proven inadequate due to their inability to understand context, adapt to linguistic evolution, and process the volume of content effectively. Several factors highlight the need for more sophisticated approaches like BERT-based classification. The Philippines is among the countries with the highest consumption of social media and video content, with millions of hours of Filipino language content uploaded daily\cite{c}. Most existing obscenity detection models are trained primarily on English data, with few resources dedicated to processing in the Filipino language. The Philippine government has increased pressure on platforms to regulate content, and with the increase in Internet access among young Filipinos, there is growing concern about exposure to inappropriate language.
+
+Bidirectional Encoder Representations from Transformers (BERT) offers substantial advantages for Filipino obscenity detection. Its deep contextual understanding enables it to distinguish between obscene and clean uses of identical words based on context. Through transfer learning, pretrained models can be fine-tuned with relatively smaller, Filipino-specific datasets. Multilingual BERT variants have the potential to handle the Taglish code-switching phenomenon prevalent in Filipino communications. These models also generalize well to new slang and expressions. Recent developments include Filipino-specific BERT models like TagBERT and FilBERT, which are pretrained on large Filipino corpora, as well as domain adaptation techniques enabling general language models to perform effectively in obscenity detection.
+
+Developing effective BERT-based classification systems for Filipino obscenity detection faces several data-related challenges, including the scarcity of properly labeled Filipino obscenity datasets, ethical concerns about who determines what constitutes obscenity, the rapidly evolving nature of Filipino internet slang requiring continuous update of the dataset, and ensuring that the training data represent different Filipino dialects and sociolects. Beyond data, implementing BERT-based obscenity detection in videos presents technical challenges. Filipino speech recognition systems must accurately transcribe spoken content before classification. Video platforms require near-instantaneous moderation decisions. BERT models are computationally intensive, creating deployment challenges for widespread use, and in many cases, the visual context may change the interpretation of potentially obscene language.
+
+The development of automated Filipino obscenity detection systems raises important social considerations. Overly aggressive filters may infringe on creative expression and legitimate discourse, while some culturally specific expressions might be incorrectly flagged as obscene. Sophisticated AI systems can proportionately flag content from users with less formal education, and users deserve to understand why their content was flagged or removed. In the future, several research directions show promise in addressing this problem. Developing standardized Filipino obscenity detection datasets to evaluate model performance combining audio, visual, and textual analysis for more accurate contextual understanding. Developing methods to make obscenity detection decisions more transparent, engaging Filipino linguistic experts and diverse community members in model development and evaluation, and developing efficient versions of BERT-based models suitable for deployment on various platforms.
+The censorship of obscene language in Filipino videos presents a complex technological and sociolinguistic challenge. BERT-based classification approaches offer promising solutions but require careful consideration of linguistic nuances, cultural contexts, and ethical implications.
+
+\section{Statement of the Problem}
+The primary goal of this study is to develop a web-based system capable of identifying obscene language in Filipino video content and automatically muting such segments to prevent exposure to inappropriate material, especially among younger audiences. As online video consumption continues to surge in the Philippines, the unique linguistic characteristics of Filipino and the prevalent use of code-switched Taglish present distinct challenges to effective content moderation. Existing techniques, such as keyword filtering and manual review, have demonstrated limited effectiveness due to their inability to grasp context, recognize slang, and adapt to the rapidly evolving nature of online language.
+
+Most current obscenity detection systems are designed primarily for English, lacking the sensitivity and accuracy required in multilingual and culturally specific settings like the Philippines. This study addresses these gaps by implementing a BERT-based classification model specifically fine-tuned for Filipino language use.
+
+This study also examines the ethical and technical issues of obscenity detection and censorship, such as retaining cultural sensitivity, guaranteeing model fairness, processing content in real-time, and accurately transcribing speech. The final purpose is to develop a robust, scalable, and ethically responsible solution for automatic detection and muting of obscene language in Filipino video material.
+
+
+
+\section{Objectives of the Study}
+This section provides the goal that will guide throughout the process of this study and outlines the key objectives that we aim to achieve. 
+
+\subsection{General Objectives}
+The general objective of this study is to develop a web-based system that can detect and censor the obscene language in uploaded video content. 
+\subsection{Specific Objectives}
+More specifically, this study aims to :
+\begin{enumerate}
+    \item Train a BERT-based language model for binary classification of transcribed text into obscene and clean categories.
+    \item Implement and develop a video censorship mechanism that automatically mutes segments of video content identified as containing obscene language, based on the output of the classification model.
+    \item Evaluate the performance of the trained classification model in terms of accuracy, precision, recall, and F1 score.
+\end{enumerate}
+
+
+
+\section{Significance of the Study}
+The result of this study will be beneficial to the following:
+\begin{itemize}
+    \item \textbf{Content creators and Media Platforms}. This study provides a practical solution to manage user-generated videos more effectively.
+    \item \textbf{Policy makers and Digital content regulator}. 
+    This study offers data-driven insights that can support the development of more informed and culturally relevant policies for the moderation of online content.
+    \item \textbf{CSPC Institution}. This study could help by promoting awareness among students and faculty about responsible content creation and consumption, contributing to a more ethical digital learning environment.
+    \item \textbf {Future Researchers}. This study will serve as a guide for future researchers who wish to carry out similar studies.
+    
+\end{itemize}
+\section{Scope and Limitation}
+This study focuses on the development of a web-based system capable of detecting, transcribing, and censoring obscene language in Filipino video content through a BERT-based classification model. The system is optimized for video files with a duration of up to ten (10) to twenty (20) minutes. The scope includes the transcription of spoken dialogue in Filipino and Taglish using a speech recognition engine, the classification of transcribed text into clean or obscene categories using a fine-tuned BERT model, and the automated muting of video segments identified as containing inappropriate language. The system will be trained on labeled datasets curated for Filipino and code-switched text to enhance contextual understanding and ensure cultural relevance.
+
+However, this study is limited by several factors. First, the performance of the model depends heavily on the quality and representativeness of the trained data, which may not fully capture the diversity of Filipino dialects and slang. Second, the transcription accuracy of the speech recognition system can be affected by background noise, speaker accents, or poor audio quality, which may affect the classification results. Additionally, the censorship mechanism only supports audio muting and does not address visual cues or subtitled content that may also contain inappropriate material. The system is designed for offline processing and does not yet support real-time or streaming content moderation. Lastly, ethical considerations such as defining obscenity and avoiding over-censorship are acknowledged but not fully resolved within the technical scope of this project
+
+
+
+\section{Project Dictionary}
+
+The Project Dictionary defines the conceptual and operational framework of this study.
+\begin{itemize}
+    \item \textbf{Bidirectional Encoder Representations from Transformers} a transformer-based model that excels at understanding the context of words in text, widely used in NLP tasks \cite{hashemi-pou_what_2024}. In this study, it refers to the NLP-based hate speech detection method that the automated system will utilize for context-aware classification of obscene words in Filipino text derived from video content.
+
+    \item \textbf{Censorship} suppression or alteration of speech or written content deemed harmful to the public good or politically unacceptable\cite{d}. In this study, censorship refers to the automatic muting of audio segments in video content that are identified by the system as containing obscene language. 
+    
+    \item \textbf{Code-Switching} the practice of alternating between two or more languages or varieties of language in conversation\cite{i}. In this study, it refers to the common practice among Filipino internet users of alternating between Filipino and English within a single conversation or even a single sentence, which presents a challenge for obscene detection.
+
+    \item \textbf{Content Moderation} the process of monitoring and filtering online content to remove or flag offensive or harmful material \cite{objectways_why_2024}. The study’s system will serve as an automated content moderation tool for detecting and flagging obscene language in videos.
+    
+    \item \textbf{Multimodal} involving multiple forms of data such as text, audio, and visual information to provide a holistic analysis of communication \cite{mandal_attentive_2024}. This study will integrate multimodal analysis to improve obscene detection by combining speech and text.
+     
+    \item \textbf{Natural Language Processing (NLP)} a field of artificial intelligence that focuses on enabling computers to understand and process human language.\cite{mathew_hatexplain_2021}. NLP method specifically BERT will be applied to process text derived from ASR and detect obscene content.
+    \item \textbf {Obscene} refers to speech that contains vulgar, profane, sexually explicit, or offensive content that is generally considered inappropriate or unacceptable in public discourse\cite{f}. In this study, obscene language refers to any spoken content in Filipino and Taglish that the BERT-based classification model identifies as violating accepted language standards based on predefined criteria and is subsequently muted in the video.
+    
+     \item \textbf{Speech Recognition} the ability of a machine or program to identify words spoken aloud and convert them into readable text\cite{kirvan_what_2025}. In this study, it refers to the technology specifically Whisper that will be integrated into the automated system to translate the spoken content from uploaded Filipino videos into text for the analysis of hate speech.
+   
+     \item \textbf{Speaker Diarization} a process of automatically identifying and segmenting an audio recording into distinct speech segments, where each segment corresponds to a particular speaker\cite{g}. This study, it refers to a feature that will be incorporated into the automated system to distinguish between multiple speakers in a video, potentially improving the accuracy of Obscene detection.
+
+    \item\textbf{Whisper AI} an advanced ASR system developed by OpenAI, boasting high accuracy in transcribing audio into text \cite{graham_evaluating_nodate}. In this study,it refers to the model used to transcribe audio extracted from video content, enabling further text-based analysis for obscene detection.
+
+\end{itemize}
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+
+\end{refsection}

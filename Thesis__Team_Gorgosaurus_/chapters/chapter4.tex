@@ -1,0 +1,57 @@
+
+\chapter{Results and Discussion}
+This chapter presents the results obtained from the implementation of the BERT-based classification model for the censorship of obscene language in video content. The results are analyzed in terms of classification performance, comparative evaluation with baseline methods, and practical applicability for automated video censorship systems. The discussion follows, highlighting the significance of these findings, their alignment with previous research, and the challenges encountered during the study.
+\begin{refsection}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/HEHEHEHEHEHE.jpg}
+    \caption{Implementation of the Conceptual Framework (System Workflow)
+    }
+    \label{fig:conceptual_framework}
+\end{figure}
+This figure presents the implementation workflow of the study, highlighting the major components that connect the conceptual framework to the working prototype.
+
+\begin{enumerate}
+  \item \textbf{Dataset} The process begins with the collection of data sets containing Filipino and English text samples, labeled obscene or clean. These data sets were obtained from publicly available repositories and on-line communications where offensive language is commonly found. The data set serves as the foundation for training the model, providing examples from which the system can learn. 
+  \item \textbf{Dataset Preprocessing} -- Raw datasets are refined to improve their quality 
+    and suitability for machine learning. This stage involves several steps:  
+    \begin{itemize}
+        \item \textit{Cleaning} -- Removal of special symbols, irrelevant characters, and 
+        unnecessary noise in the text.  
+        \item \textit{Tokenization} -- Splitting sentences into smaller units (tokens) to 
+        facilitate analysis.  
+        \item \textit{Normalization} -- Standardizing word formats (e.g., converting to 
+ lowercase, correcting misspellings).  
+        \item \textit{Annotation}-Assigning binary labels (\textit{obscene} or 
+        \textit{non-obscene}) to each text entry.  
+    \end{itemize}
+     \item \textbf{Model (BERT)} -- The preprocessed dataset is then used to fine-tune the 
+    Bidirectional Encoder Representations from Transformers (BERT) model. BERT excels at 
+    understanding the context of words in sentences, making it effective in detecting obscene 
+    language even in code-switched Filipino-English usage. The model learns to distinguish 
+    between neutral and offensive uses of the same word depending on context, achieving higher 
+    accuracy, precision, and recall compared to traditional models.  
+
+    \item \textbf{Prototype} -- Finally, the trained model is integrated into a working system. 
+    The prototype accepts video input, extracts and transcribes audio using Whisper AI, and 
+    processes the transcribed text through the BERT model for classification. If obscene 
+    language is detected, the system automatically censors the corresponding segment by muting 
+    the audio, after which the processed video is reconstructed and outputted. This results in 
+    video content that is more suitable for public viewing.  
+\end{enumerate}  
+
+
+
+
+
+
+
+
+
+%=======================================================%
+%%%%% Do not delete this part %%%%%%
+\clearpage
+
+\printbibliography[heading=subbibintoc, title={\centering Notes}]
+\end{refsection}
